@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEditor.Search;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -9,6 +10,7 @@ public class GameController : MonoBehaviour
     [SerializeField] private GameOverUI _gameOverUI;
     [SerializeField] private Player _player;
     [SerializeField] private float _maxTimeSeconds;
+    [SerializeField] private string[] items; 
     // Add a member variable that's a LIST (or ARRAY) of all of the objects
     //      that the player is required to kick.
     // This variable should be editable from the inspector.
@@ -18,6 +20,7 @@ public class GameController : MonoBehaviour
     private int _rarePoints;
     private float _timeRemaining;
     private bool _runGame;
+    
 
     // ------------------------------------------------------------------------
     private void Start()
@@ -100,3 +103,6 @@ public class GameController : MonoBehaviour
         
     }
 }
+
+//-----------------------------------------------------------------------------------------------------------
+
