@@ -29,7 +29,7 @@ public class GameController : MonoBehaviour
 
         // Tell the HUD what the required items are.
     }
-
+    
     // ------------------------------------------------------------------------
     // You don't need to code in this method :)
     private void Update()

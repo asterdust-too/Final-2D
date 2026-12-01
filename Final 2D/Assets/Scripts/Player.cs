@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Player : MonoBehaviour
@@ -17,7 +18,7 @@ public class Player : MonoBehaviour
     [SerializeField] private float _jump;
 
     private bool _facingLeft;
-    private bool _isGrounded;
+    [SerializeField] private bool _isGrounded;
 
     // ------------------------------------------------------------------------
     // Add a built-in UNITY METHOD that runs EVERY FRAME.
@@ -26,10 +27,10 @@ public class Player : MonoBehaviour
     // Set animation parameters 
     private void Update()
     {
-        // move player left + right but not moving??
+        // move player left + right
         if (Input.GetKey(KeyCode.RightArrow))
         {
-            Debug.Log("moveRight");
+           
             _rigidbody.linearVelocity = new Vector2
            (
                 Input.GetAxis("Horizontal") * _speed,
@@ -41,7 +42,7 @@ public class Player : MonoBehaviour
         {
 
            
-            Debug.Log("moveLeft");
+            
             _rigidbody.linearVelocity = new Vector2
      
           (
@@ -52,7 +53,7 @@ public class Player : MonoBehaviour
          );
 
         }
-        // get player to jump but not working
+        // get player to jump
         if (Input.GetKey(KeyCode.UpArrow) && _isGrounded)
         {
             Debug.Log("moveUp");
@@ -89,8 +90,16 @@ public class Player : MonoBehaviour
 
 
         // Set animation parameter.
-        _animator.SetBool("walking", _rigidbody.linearVelocity.x != 0.0f);
-        _animator.SetBool("inAir", _rigidbody.linearVelocity.y != 0.0f);
+        if (_rigidbody.linearVelocity.y > 0.0f)
+        {
+            _animator = GetComponent<Animator>();
+            _animator.SetBool("inAir", true);
+        }
+        else
+        {
+
+            _animator.SetBool("inAir", false);
+        }     
 
         // Either activate left or right kick based on character facing
 
@@ -102,4 +111,9 @@ public class Player : MonoBehaviour
     // Use this to avoid allowing the Player to double jump- they should
     //      collide with an object with the Ground tag before being able to
     //      jump again.
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        _isGrounded = true;
+    }
+
 }
