@@ -16,7 +16,8 @@ public class Player : MonoBehaviour
     //      Rigidbody, Animator, and SpriteRenderer.
     [SerializeField] private float _speed;
     [SerializeField] private float _jump;
-
+    [SerializeField] private float _kickCooldown;
+    private float _kickTime;
     private bool _facingLeft;
     [SerializeField] private bool _isGrounded;
 
@@ -44,19 +45,15 @@ public class Player : MonoBehaviour
            
             
             _rigidbody.linearVelocity = new Vector2
-     
           (
             Input.GetAxis("Horizontal") * _speed,
                _rigidbody.linearVelocity.y
-            
-
          );
 
         }
         // get player to jump
         if (Input.GetKey(KeyCode.UpArrow) && _isGrounded)
         {
-            Debug.Log("moveUp");
             _isGrounded = false;
             _rigidbody.linearVelocity = new Vector2
             (
@@ -75,34 +72,38 @@ public class Player : MonoBehaviour
             _SpriteRenderer.flipX = false;
             _facingLeft = false;
         }
-       }
+
+        _kickTime -= Time.deltaTime;
+        if (Input.GetKey(KeyCode.Space) && _kickTime <= 0.0f)
+        {
+            Kick();
+        }
+
+    }
 
 
 
     // ------------------------------------------------------------------------
     private void Kick()
-    { 
-        if (Input.GetKey(KeyCode.Space))
-        {
-            Kick();
-        }
-
-
+    {
 
         // Set animation parameter.
-        if (_rigidbody.linearVelocity.y > 0.0f)
+        _animator.SetBool("walking", _rigidbody.linearVelocity.x != 0.0f);
+        _animator.SetBool("inAir", _rigidbody.linearVelocity.y != 0.0f);
+
+
+        // Either activate left or right kick based on character facing
+        _kickTime = _kickCooldown;
+        _animator.SetTrigger("kick");
+
+        if (_facingLeft)
         {
-            _animator = GetComponent<Animator>();
-            _animator.SetBool("inAir", true);
+            _kickLeft.SetActive(true);
         }
         else
         {
-
-            _animator.SetBool("inAir", false);
-        }     
-
-        // Either activate left or right kick based on character facing
-
+            _kickRight.SetActive(true);
+        }
 
     }
 
