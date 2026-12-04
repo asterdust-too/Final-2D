@@ -9,15 +9,16 @@ public class HUD : MonoBehaviour
     [SerializeField] private TMP_Text _timerDisplay;
     // Add member variables for all of the Text you'll need to update.
 
-    private List<ChecklistItemUI> _checklistItems;
+    
 
     // ------------------------------------------------------------------------
-    public void SetRequiredItems (List<GameObject> items)
+    public void SetRequiredItems(List<GameObject> items)
     {
         // For every entry in 'items',
         //      create a new ChecklistItemUI GameObject.
         // Set its parent to _checklistParent.
         // Use the correct method in ChecklistItemUI to setup its required item.
+
         
     }
 
