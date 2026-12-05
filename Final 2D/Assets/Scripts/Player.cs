@@ -19,6 +19,7 @@ public class Player : MonoBehaviour
     [SerializeField] private float _kickCooldown;
     private float _kickTime;
     private bool _facingLeft;
+    [SerializeField] private Sprite jumpSprite;
     [SerializeField] private bool _isGrounded;
 
     // ------------------------------------------------------------------------
@@ -29,7 +30,7 @@ public class Player : MonoBehaviour
     private void Update()
     {
         // move player left + right
-        if (Input.GetKey(KeyCode.RightArrow))
+        if (Input.GetKey(KeyCode.RightArrow ) || Input.GetKey(KeyCode.LeftArrow))
         {
            
             _rigidbody.linearVelocity = new Vector2
@@ -37,9 +38,14 @@ public class Player : MonoBehaviour
                 Input.GetAxis("Horizontal") * _speed,
                _rigidbody.linearVelocity.y
            );
+            _animator.SetBool("walking", true);
+        }
+        else
+        {
+            _animator.SetBool("walking", false);
         }
 
-        if (Input.GetKey(KeyCode.LeftArrow))
+        /*if (Input.GetKey(KeyCode.LeftArrow))
         {
 
            
@@ -49,17 +55,26 @@ public class Player : MonoBehaviour
             Input.GetAxis("Horizontal") * _speed,
                _rigidbody.linearVelocity.y
          );
-
+            
         }
+        */
+
         // get player to jump
         if (Input.GetKey(KeyCode.UpArrow) && _isGrounded)
         {
             _isGrounded = false;
+            Debug.Log("isNotGrounded");
             _rigidbody.linearVelocity = new Vector2
             (
                 _rigidbody.linearVelocity.x,
                 _jump
             );
+            //_SpriteRenderer.sprite = jumpSprite;
+            _animator.SetBool("inAir", true);
+        }
+        else 
+        {
+            _animator.SetBool("inAir", false);
         }
         // flip player directon
         if (Input.GetAxis("Horizontal") < 0 && !_facingLeft)
@@ -78,7 +93,7 @@ public class Player : MonoBehaviour
         {
             Kick();
         }
-
+        
     }
 
 
@@ -88,7 +103,7 @@ public class Player : MonoBehaviour
     {
 
         // Set animation parameter.
-        _animator.SetBool("walking", _rigidbody.linearVelocity.x != 0.0f);
+        //_animator.SetBool("walking", _rigidbody.linearVelocity.x != 0.0f);
         _animator.SetBool("inAir", _rigidbody.linearVelocity.y != 0.0f);
 
 
@@ -104,7 +119,7 @@ public class Player : MonoBehaviour
         {
             _kickRight.SetActive(true);
         }
-
+        
     }
 
     // ------------------------------------------------------------------------
@@ -114,6 +129,7 @@ public class Player : MonoBehaviour
     //      jump again.
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        Debug.Log("isGrounded");
         _isGrounded = true;
     }
 

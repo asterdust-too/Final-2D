@@ -630,6 +630,7 @@ MonoBehaviour:
   _maxTimeSeconds: 30
   items:
   - 
+  _requiredKickObjects: []
 --- !u!4 &269638588
 Transform:
   m_ObjectHideFlags: 0
@@ -9175,7 +9176,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 23.8
+  m_fontSize: 18.65
   m_fontSizeBase: 20
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -9280,6 +9281,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HUD
   _checklistParent: {fileID: 435332887}
   _checklistItemPrefab: {fileID: 0}
+  _timerDisplay: {fileID: 0}
 --- !u!1 &629295606
 GameObject:
   m_ObjectHideFlags: 0
@@ -9398,6 +9400,8 @@ MonoBehaviour:
   _SpriteRenderer: {fileID: 629295608}
   _speed: 8
   _jump: 8
+  _kickCooldown: 0
+  jumpSprite: {fileID: 1591581585, guid: 253ed09bb25944b8088022a57fb80ee9, type: 3}
   _isGrounded: 1
 --- !u!50 &629295614
 Rigidbody2D:
@@ -11380,7 +11384,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 25.85
+  m_fontSize: 21.7
   m_fontSizeBase: 40
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -11517,7 +11521,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 30.65
+  m_fontSize: 25.55
   m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 1
