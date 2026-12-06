@@ -8,8 +8,12 @@ public class Kickable : MonoBehaviour
     [SerializeField] private GameObject _explosionVfxPrefab;
     [SerializeField] private Player _player;
     [SerializeField] private float _inertia = 1.0f;
+     private float _countdown = 1.0f;
     // Add a member variable to represent this item's rarity.
-    ///[SerializeField] private enum _rarity
+    private enum _rarity
+    { 
+    Common, Uncommon, Rare
+    }
     private bool _wasKicked;
     private GameController _gameController;
 
@@ -21,39 +25,39 @@ public class Kickable : MonoBehaviour
     }
 
     // ------------------------------------------------------------------------
-    public void OnCollisionEnter2D(Collider force)
+    public void Kick(Vector3 force)
     {
         // Set the 'was kicked' flag.
 
-
-
-        if (force.gameObject.tag.Equals("LeftKick"))
-         {
+        _wasKicked = true;
+        Debug.Log("_wasKicked");
              // Add the input force to the rigidbody to make the item fly.
-             _rigidbody.AddForce(new Vector2(-1, 1) * _inertia, ForceMode2D.Impulse);
-             ///_player.IncreasePoints();
-         }
-         else if (force.gameObject.tag.Equals("RightKick"))
-         {
-             _rigidbody.AddForce(new Vector2(1, 1) * _inertia, ForceMode2D.Impulse);
-            /// _player.IncreasePoints();
-         } 
+             _rigidbody.AddForce(force * _inertia, ForceMode2D.Impulse);
 
         // Let the GameController know this object was kicked.
-
+        _gameController.Kicked();
     }
 
     // ------------------------------------------------------------------------
     private void OnCollisionEnter2D(Collision2D collision)
     {
         // If this object was kicked, explode.
+        if (_wasKicked == true)
+        {
+            Explode();
+        }
     }
 
     // ------------------------------------------------------------------------
     private void Explode()
     {
         // Create the explosion VFX.
-
+        GameObject explosion = Instantiate(_explosionVfxPrefab);
+        explosion.transform.position = gameObject.transform.position;
+        new WaitForSeconds(1f * Time.deltaTime);
         // Destroy this item.
+        Destroy(explosion);
+        Destroy(gameObject);
+        return;
     }
 }

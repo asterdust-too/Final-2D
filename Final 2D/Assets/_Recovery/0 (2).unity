@@ -764,9 +764,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Kickable
-  _rigidbody: {fileID: 0}
+  _rigidbody: {fileID: 258863796}
   _explosionVfxPrefab: {fileID: 0}
-  _player: {fileID: 0}
+  _player: {fileID: 629295612}
   _inertia: 1
 --- !u!1 &269638586
 GameObject:
@@ -1310,9 +1310,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Kickable
-  _rigidbody: {fileID: 0}
+  _rigidbody: {fileID: 430272535}
   _explosionVfxPrefab: {fileID: 0}
-  _player: {fileID: 0}
+  _player: {fileID: 629295612}
   _inertia: 1
 --- !u!1 &435332886
 GameObject:
@@ -9524,7 +9524,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 21.8
+  m_fontSize: 23.8
   m_fontSizeBase: 20
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -9624,9 +9624,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Kickable
-  _rigidbody: {fileID: 0}
+  _rigidbody: {fileID: 605596632}
   _explosionVfxPrefab: {fileID: 0}
-  _player: {fileID: 0}
+  _player: {fileID: 629295612}
   _inertia: 1
 --- !u!58 &605596631
 CircleCollider2D:
@@ -11726,9 +11726,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Kickable
-  _rigidbody: {fileID: 0}
+  _rigidbody: {fileID: 672030909}
   _explosionVfxPrefab: {fileID: 0}
-  _player: {fileID: 0}
+  _player: {fileID: 629295612}
   _inertia: 1
 --- !u!58 &672030908
 CircleCollider2D:
@@ -11945,7 +11945,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Kickable
-  _rigidbody: {fileID: 0}
+  _rigidbody: {fileID: 865379065}
   _explosionVfxPrefab: {fileID: 0}
   _player: {fileID: 0}
   _inertia: 1
@@ -12288,9 +12288,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Kickable
-  _rigidbody: {fileID: 0}
+  _rigidbody: {fileID: 917974244}
   _explosionVfxPrefab: {fileID: 0}
-  _player: {fileID: 0}
+  _player: {fileID: 629295612}
   _inertia: 1
 --- !u!1 &1015768116
 GameObject:
@@ -12499,9 +12499,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Kickable
-  _rigidbody: {fileID: 0}
+  _rigidbody: {fileID: 1015768121}
   _explosionVfxPrefab: {fileID: 0}
-  _player: {fileID: 0}
+  _player: {fileID: 629295612}
   _inertia: 1
 --- !u!1 &1039810214
 GameObject:
@@ -12673,9 +12673,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Kickable
-  _rigidbody: {fileID: 0}
+  _rigidbody: {fileID: 1039810218}
   _explosionVfxPrefab: {fileID: 0}
-  _player: {fileID: 0}
+  _player: {fileID: 629295612}
   _inertia: 1
 --- !u!1 &1058087950
 GameObject:
@@ -12784,9 +12784,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Kickable
-  _rigidbody: {fileID: 0}
+  _rigidbody: {fileID: 1058087955}
   _explosionVfxPrefab: {fileID: 0}
-  _player: {fileID: 0}
+  _player: {fileID: 629295612}
   _inertia: 1
 --- !u!58 &1058087954
 CircleCollider2D:
@@ -13056,9 +13056,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Kickable
-  _rigidbody: {fileID: 0}
+  _rigidbody: {fileID: 1134742098}
   _explosionVfxPrefab: {fileID: 0}
-  _player: {fileID: 0}
+  _player: {fileID: 629295612}
   _inertia: 1
 --- !u!58 &1134742097
 CircleCollider2D:
@@ -13207,7 +13207,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24.25
+  m_fontSize: 25.85
   m_fontSizeBase: 40
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -13307,7 +13307,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Kickable
-  _rigidbody: {fileID: 0}
+  _rigidbody: {fileID: 1296708185}
   _explosionVfxPrefab: {fileID: 0}
   _player: {fileID: 0}
   _inertia: 1
@@ -13518,7 +13518,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 28.7
+  m_fontSize: 30.65
   m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -13741,9 +13741,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Kickable
-  _rigidbody: {fileID: 0}
+  _rigidbody: {fileID: 1441308774}
   _explosionVfxPrefab: {fileID: 0}
-  _player: {fileID: 0}
+  _player: {fileID: 629295612}
   _inertia: 1
 --- !u!1 &1446008269
 GameObject:
@@ -13852,9 +13852,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Kickable
-  _rigidbody: {fileID: 0}
+  _rigidbody: {fileID: 1446008274}
   _explosionVfxPrefab: {fileID: 0}
-  _player: {fileID: 0}
+  _player: {fileID: 629295612}
   _inertia: 1
 --- !u!58 &1446008273
 CircleCollider2D:
@@ -14089,9 +14089,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Kickable
-  _rigidbody: {fileID: 0}
+  _rigidbody: {fileID: 1513572333}
   _explosionVfxPrefab: {fileID: 0}
-  _player: {fileID: 0}
+  _player: {fileID: 629295612}
   _inertia: 1
 --- !u!1 &1548525545
 GameObject:
@@ -14823,9 +14823,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7547f595b9814282b1f48cc15af571e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Kickable
-  _rigidbody: {fileID: 0}
+  _rigidbody: {fileID: 2146782588}
   _explosionVfxPrefab: {fileID: 0}
-  _player: {fileID: 0}
+  _player: {fileID: 629295612}
   _inertia: 1
 --- !u!58 &2146782587
 CircleCollider2D:
