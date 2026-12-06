@@ -5,11 +5,13 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
-    path: Assets/Scenes/Main.unity
+  - enabled: 0
+    path: Assets/_Recovery/older scene.unity
     guid: 2cda990e2423bbf4892e6590ba056729
   - enabled: 0
     path: Assets/Lectures/W10L1/W10L1.unity
     guid: 87e541c3ef44d4337b942f6b124154ab
+  - enabled: 1
+    path: Assets/Scenes/Main.unity
+    guid: d27a9e431e9a98a4f8a08620369e769e
   m_configObjects: {}
-  m_UseUCBPForAssetBundles: 0
