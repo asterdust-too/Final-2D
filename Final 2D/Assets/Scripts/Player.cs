@@ -21,7 +21,9 @@ public class Player : MonoBehaviour
     private bool _facingLeft;
     [SerializeField] private Sprite jumpSprite;
     [SerializeField] private bool _isGrounded;
-
+    private float kickingTimer;
+    private bool kick;
+    
     // ------------------------------------------------------------------------
     // Add a built-in UNITY METHOD that runs EVERY FRAME.
     // Detect input to move player left/right, jump, and kick
@@ -76,24 +78,35 @@ public class Player : MonoBehaviour
         {
             _animator.SetBool("inAir", false);
         }
+
         // flip player directon
         if (Input.GetAxis("Horizontal") < 0 && !_facingLeft)
         {
             _SpriteRenderer.flipX = true;
             _facingLeft = true;
+            
         }
         else if (Input.GetAxis("Horizontal") > 0 && _facingLeft)
         {
             _SpriteRenderer.flipX = false;
             _facingLeft = false;
+            
         }
 
+        kickingTimer -= Time.deltaTime;
         _kickTime -= Time.deltaTime;
         if (Input.GetKey(KeyCode.Space) && _kickTime <= 0.0f)
         {
             Kick();
         }
-        
+
+        if ( kick == false)
+        {
+            Debug.Log("unKick");
+            _kickRight.SetActive(false); // deactivate kicksphere left
+            _kickLeft.SetActive(false); //deactivate kicksphere right
+        }
+       
     }
 
 
@@ -101,7 +114,8 @@ public class Player : MonoBehaviour
     // ------------------------------------------------------------------------
     private void Kick()
     {
-
+       
+        kick = true;
         // Set animation parameter.
         //_animator.SetBool("walking", _rigidbody.linearVelocity.x != 0.0f);
         _animator.SetBool("inAir", _rigidbody.linearVelocity.y != 0.0f);
@@ -113,13 +127,24 @@ public class Player : MonoBehaviour
 
         if (_facingLeft)
         {
-            _kickLeft.SetActive(true);
+            Debug.Log("kickedLeft");
+            _kickLeft.SetActive(true); // activate kicksphere left
+
+
         }
         else
         {
-            _kickRight.SetActive(true);
+            Debug.Log("kickedRight");
+            _kickRight.SetActive(true); // activate kicksphere right
+
         }
+
         
+       
+        
+
+
+
     }
 
     // ------------------------------------------------------------------------

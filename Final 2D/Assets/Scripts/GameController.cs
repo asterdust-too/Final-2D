@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -9,7 +10,7 @@ public class GameController : MonoBehaviour
     [SerializeField] private GameOverUI _gameOverUI;
     [SerializeField] private Player _player;
     [SerializeField] private float _maxTimeSeconds;
-    [SerializeField] private string[] items;
+    [SerializeField] List<string> _items = new List<string>();
     // Add a member variable that's a LIST (or ARRAY) of all of the objects
     //      that the player is required to kick.
     // This variable should be editable from the inspector.
@@ -55,9 +56,9 @@ public class GameController : MonoBehaviour
 
         SetGameEnabled(true);
 
-        _commonPoints = 0;
-        _uncommonPoints = 0;
-        _rarePoints = 0;
+        _commonPoints = 1;
+        _uncommonPoints = 5;
+        _rarePoints = 10;
         _hud.UpdatePointsText(_commonPoints, _uncommonPoints, _rarePoints);
 
         _timeRemaining = _maxTimeSeconds;
@@ -98,6 +99,7 @@ public class GameController : MonoBehaviour
         // Based on the rarity of the object kicked, change the number of points
         //      for that rarity category.
         
+
 
         // Tell the HUD what item was kicked, and how many points we now have.
         

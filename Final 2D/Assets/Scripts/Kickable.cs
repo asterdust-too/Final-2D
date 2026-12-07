@@ -1,7 +1,10 @@
 using UnityEngine;
 
 // Add an enum to represent an item's rarity.
-
+public enum Rarity
+{
+    Common, Uncommon, Rare
+}
 public class Kickable : MonoBehaviour
 {
     [SerializeField] private Rigidbody2D _rigidbody;
@@ -10,10 +13,7 @@ public class Kickable : MonoBehaviour
     [SerializeField] private float _inertia = 1.0f;
      private float _countdown = 1.0f;
     // Add a member variable to represent this item's rarity.
-    private enum _rarity
-    { 
-    Common, Uncommon, Rare
-    }
+    public Rarity _itemRarity;
     private bool _wasKicked;
     private GameController _gameController;
 
