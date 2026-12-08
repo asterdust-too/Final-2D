@@ -1,10 +1,5 @@
 # GDIM 31 Final: 2D
 ## Devlogs
-### Milestone 1
-TODO.
-
-### Milestone 2
-TODO.
 
 ## Playtesting Reports
 ### Milestone 1
