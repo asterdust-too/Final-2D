@@ -40,7 +40,9 @@ public class HUD : MonoBehaviour
     public void UpdateTimerText (float timeLeft)
     {
         // Update the timer text.
+        _timerDisplay.text = string(timeLeft);
         
 
+        Debug.Log("Time: " + timeLeft);
     }
 }

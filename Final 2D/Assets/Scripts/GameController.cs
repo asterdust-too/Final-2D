@@ -26,7 +26,7 @@ public class GameController : MonoBehaviour
     private void Start()
     {
         SetGameEnabled(false);
-
+        _timeRemaining = 30f;
         // Tell the HUD what the required items are.
         _hud.SetRequiredItems(_requiredKickObjects);
     }
