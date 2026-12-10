@@ -23,7 +23,8 @@ public class Player : MonoBehaviour
     [SerializeField] private bool _isGrounded;
     private float kickingTimer;
     private bool kick;
-    
+    [SerializeField] private float _lifetimeSeconds;
+
     // ------------------------------------------------------------------------
     // Add a built-in UNITY METHOD that runs EVERY FRAME.
     // Detect input to move player left/right, jump, and kick
@@ -32,7 +33,7 @@ public class Player : MonoBehaviour
     private void Update()
     {
         // move player left + right
-        if (Input.GetKey(KeyCode.RightArrow ) || Input.GetKey(KeyCode.LeftArrow))
+        if ( (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D)) || (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A)) )
         {
            
             _rigidbody.linearVelocity = new Vector2
@@ -62,7 +63,7 @@ public class Player : MonoBehaviour
         */
 
         // get player to jump
-        if (Input.GetKey(KeyCode.UpArrow) && _isGrounded)
+        if ( (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W)) && _isGrounded)
         {
             _isGrounded = false;
             Debug.Log("isNotGrounded");
@@ -99,14 +100,22 @@ public class Player : MonoBehaviour
         {
             Kick();
         }
-
-        if ( kick == false)
+        else 
         {
-            Debug.Log("unKick");
-            _kickRight.SetActive(false); // deactivate kicksphere left
-            _kickLeft.SetActive(false); //deactivate kicksphere right
+            kick = false;
+         }
+  
+        if (_facingLeft == true && kick == false)
+        {
+            Debug.Log("unKickLeft");
+            _kickLeft.gameObject.SetActive(false);
         }
-       
+
+        if (_facingLeft == false && kick == false)
+        {
+            Debug.Log("unKickRight");
+            _kickRight.gameObject.SetActive(false);
+        }
     }
 
 
@@ -122,7 +131,7 @@ public class Player : MonoBehaviour
 
 
         // Either activate left or right kick based on character facing
-        _kickTime = _kickCooldown;
+        kickingTimer = _kickCooldown;
         _animator.SetTrigger("kick");
 
         if (_facingLeft)
@@ -139,9 +148,13 @@ public class Player : MonoBehaviour
 
         }
 
-        
-       
-        
+        _lifetimeSeconds -= Time.deltaTime;
+
+        if (_lifetimeSeconds == 0)
+        {
+            _kickRight.SetActive(false);
+            _kickLeft.SetActive(false);
+        }
 
 
 
@@ -156,6 +169,9 @@ public class Player : MonoBehaviour
     {
         Debug.Log("isGrounded");
         _isGrounded = true;
+        
+
+
     }
 
 }

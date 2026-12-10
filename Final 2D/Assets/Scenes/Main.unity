@@ -606,7 +606,7 @@ GameObject:
   - component: {fileID: 181761894}
   m_Layer: 0
   m_Name: leftKick
-  m_TagString: Untagged
+  m_TagString: Kick
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -10051,6 +10051,7 @@ MonoBehaviour:
   _kickCooldown: 0
   jumpSprite: {fileID: 1591581585, guid: 253ed09bb25944b8088022a57fb80ee9, type: 3}
   _isGrounded: 1
+  _lifetimeSeconds: 0
 --- !u!50 &629295614
 Rigidbody2D:
   serializedVersion: 5
@@ -13001,7 +13002,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1060814024
 RectTransform:
   m_ObjectHideFlags: 0
@@ -14774,7 +14775,7 @@ GameObject:
   - component: {fileID: 1930960616}
   m_Layer: 0
   m_Name: rightKick
-  m_TagString: Untagged
+  m_TagString: Kick
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

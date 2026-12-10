@@ -15,6 +15,7 @@ public class GameOverUI : MonoBehaviour
         gameObject.SetActive(true);
 
         // Update the points text with the final scores.
+
     }
 
     // ------------------------------------------------------------------------

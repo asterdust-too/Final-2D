@@ -51,13 +51,20 @@ public class Kickable : MonoBehaviour
     // ------------------------------------------------------------------------
     private void Explode()
     {
-        // Create the explosion VFX.
-        GameObject explosion = Instantiate(_explosionVfxPrefab);
-        explosion.transform.position = gameObject.transform.position;
-        new WaitForSeconds(1f * Time.deltaTime);
-        // Destroy this item.
-        Destroy(explosion);
-        Destroy(gameObject);
-        return;
+        string tag = gameObject.tag;
+
+        if (tag.Equals("Kick"))
+        {
+
+
+            // Create the explosion VFX.
+            GameObject explosion = Instantiate(_explosionVfxPrefab);
+            explosion.transform.position = gameObject.transform.position;
+            explosion.gameObject.SetActive(true);
+            // Destroy this item.
+            Destroy(explosion);
+            Destroy(gameObject);
+            return;
+        }
     }
 }
