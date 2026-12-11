@@ -98,7 +98,7 @@ public class GameController : MonoBehaviour
         // Use a switch statement.
         // Based on the rarity of the object kicked, change the number of points
         //      for that rarity category.
-        
+
 
 
         // Tell the HUD what item was kicked, and how many points we now have.

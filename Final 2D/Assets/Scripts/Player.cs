@@ -66,7 +66,7 @@ public class Player : MonoBehaviour
         if ( (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W)) && _isGrounded)
         {
             _isGrounded = false;
-            Debug.Log("isNotGrounded");
+           // Debug.Log("isNotGrounded");
             _rigidbody.linearVelocity = new Vector2
             (
                 _rigidbody.linearVelocity.x,
@@ -103,17 +103,17 @@ public class Player : MonoBehaviour
         else 
         {
             kick = false;
-         }
+        }
   
         if (_facingLeft == true && kick == false)
         {
-            Debug.Log("unKickLeft");
+          //  Debug.Log("unKickLeft");
             _kickLeft.gameObject.SetActive(false);
         }
 
         if (_facingLeft == false && kick == false)
         {
-            Debug.Log("unKickRight");
+           // Debug.Log("unKickRight");
             _kickRight.gameObject.SetActive(false);
         }
     }

@@ -8,8 +8,10 @@ public class HUD : MonoBehaviour
     [SerializeField] private ChecklistItemUI _checklistItemPrefab;
     [SerializeField] private TMP_Text _timerDisplay;
     // Add member variables for all of the Text you'll need to update.
+    [SerializeField] public TMP_Text _commonItems;
+    [SerializeField] public TMP_Text _uncommonItems;
+    [SerializeField] public TMP_Text _rareItems;
 
-    
 
     // ------------------------------------------------------------------------
     public void SetRequiredItems(List<GameObject> items)

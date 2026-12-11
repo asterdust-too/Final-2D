@@ -10,14 +10,14 @@ public class ChecklistItemUI : MonoBehaviour
     public GameObject _requiredItem;
 
     // ------------------------------------------------------------------------
-    public void SetItem (GameObject itemObject)
+    public void SetItem(GameObject itemObject)
     {
         // Store the required itemObject in _requiredItem.
-
+        _requiredItem = itemObject;
         // Change our item sprite to the itemObject's SpriteRenderer's sprite.
-
+        itemObject.SetActive(true);
+        
     }
-
     // ------------------------------------------------------------------------
     public void FoundItem ()
     {

@@ -14,7 +14,7 @@ public class Kickable : MonoBehaviour
      private float _countdown = 1.0f;
     // Add a member variable to represent this item's rarity.
     public Rarity _itemRarity;
-    private bool _wasKicked;
+    public bool _wasKicked;
     private GameController _gameController;
 
     // ------------------------------------------------------------------------
@@ -41,13 +41,14 @@ public class Kickable : MonoBehaviour
     // ------------------------------------------------------------------------
     private void OnCollisionEnter2D(Collision2D collision)
     {
+
         // If this object was kicked, explode.
         if (_wasKicked == true)
         {
             Explode();
         }
     }
-
+    
     // ------------------------------------------------------------------------
     private void Explode()
     {
@@ -58,13 +59,34 @@ public class Kickable : MonoBehaviour
 
 
             // Create the explosion VFX.
-            GameObject explosion = Instantiate(_explosionVfxPrefab);
+            GameObject explosion = Instantiate(_explosionVfxPrefab, gameObject.transform.position, Quaternion.identity);
             explosion.transform.position = gameObject.transform.position;
             explosion.gameObject.SetActive(true);
             // Destroy this item.
-            Destroy(explosion);
-            Destroy(gameObject);
+            gameObject.SetActive(false);
             return;
         }
     }
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.gameObject.tag.Equals("LeftKick"))
+        {
+            _wasKicked = true;
+            _rigidbody.AddForce(new Vector2(-1, 1) * _inertia, ForceMode2D.Impulse);
+            GameObject explosion = Instantiate(_explosionVfxPrefab, gameObject.transform.position, Quaternion.identity);
+            explosion.transform.position = gameObject.transform.position;
+            explosion.gameObject.SetActive(true);
+            gameObject.SetActive(false);
+        }
+        else if (other.gameObject.tag.Equals("RightKick"))
+        {
+            _wasKicked = true;
+            _rigidbody.AddForce(new Vector2(1, 1) * _inertia, ForceMode2D.Impulse);
+            GameObject explosion = Instantiate(_explosionVfxPrefab, gameObject.transform.position, Quaternion.identity);
+            explosion.transform.position = gameObject.transform.position;
+            explosion.gameObject.SetActive(true);
+            gameObject.SetActive(false);
+        }
+    }
+
 }

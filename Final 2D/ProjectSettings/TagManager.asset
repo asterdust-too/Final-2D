@@ -6,6 +6,8 @@ TagManager:
   tags:
   - Ground
   - Kick
+  - LeftKick
+  - RightKick
   layers:
   - Default
   - TransparentFX
