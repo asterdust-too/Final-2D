@@ -1,3 +1,4 @@
+using System.Threading;
 using TMPro;
 using UnityEngine;
 
@@ -12,7 +13,8 @@ public class GameOverUI : MonoBehaviour
     // ------------------------------------------------------------------------
     public void Activate(int commonPoints, int uncommonPoints, int rarePoints, int finalPoints)
     {
-        gameObject.SetActive(true);
+            gameObject.SetActive(true);
+       
 
         // Update the points text with the final scores.
 
