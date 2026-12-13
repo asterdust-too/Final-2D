@@ -15,14 +15,21 @@ public class ChecklistItemUI : MonoBehaviour
         // Store the required itemObject in _requiredItem.
         _requiredItem = itemObject;
         // Change our item sprite to the itemObject's SpriteRenderer's sprite.
-        itemObject.SetActive(true);
-        //_requiredItem.get = itemObject.GetComponent<SpriteRenderer>();
+        ///_requiredItem._spriteRenderer = _itemImage;
+        /// _requiredItem = itemObject.GetComponent<SpriteRenderer>();
     }
     // ------------------------------------------------------------------------
     public void FoundItem ()
     {
         // Change our checkbox sprite to the filled checkbox version.
+        if (_requiredItem.gameObject == false || _requiredItem.gameObject.tag.Equals("Kick")) 
+        {
+            Debug.Log("checked");
+            Instantiate(_filledCheckSprite, gameObject.transform.position, Quaternion.identity);
+            transform.GetChild(0).gameObject.SetActive(true);
 
+
+        }
     }
 
 }

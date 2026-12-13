@@ -77,6 +77,7 @@ public class Kickable : MonoBehaviour
             explosion.transform.position = gameObject.transform.position;
             explosion.gameObject.SetActive(true);
             gameObject.SetActive(false);
+            gameObject.tag = "Kick";
         }
         else if (other.gameObject.tag.Equals("RightKick"))
         {
@@ -86,6 +87,7 @@ public class Kickable : MonoBehaviour
             explosion.transform.position = gameObject.transform.position;
             explosion.gameObject.SetActive(true);
             gameObject.SetActive(false);
+            gameObject.tag = "Kick";
         }
     }
 
