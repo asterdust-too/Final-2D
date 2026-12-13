@@ -29,7 +29,7 @@ The bug I encountered was the Player not animating. My Debug.Logs told me that e
   For Milestone 2, my main issue was that the explosions were not spawning when the player kicked items. This was odd, since I knew the kicking worked, it just wasn't connected to the explosion. To fix this, I went into the Kickable script to see what was going on. I saw that there was an if statement that spawned explosions if the item hit something with the tag Kick, but that was too vague and didn't specify what type of kick the item needed to find. To fix this, I created two new tags for the kicking gameObjects, LeftKick and RightKick. Then I made if statements that searched for these two tags. In here I spawn the explosionVfxPrefab and added code so that when the kick happens it gets rid of the original item. After testing, I saw that this still wasn't working, so I added the _wasKicked variable inside, since the explosion only activates when this is active. Inside the explosion, i added the TimedDestroy script to make sure it despawned after a certain period of time. Once this was all compiled my explosions worked.
 
 #### Report 1
-TODO.
+"playtest report: timer, animations, and controls work. Objects explode upon being kicked. The checklist UI does not work as intended."
 
 #### Report 2
 TODO.
