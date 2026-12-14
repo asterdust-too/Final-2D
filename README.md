@@ -32,7 +32,7 @@ The bug I encountered was the Player not animating. My Debug.Logs told me that e
 "playtest report: timer, animations, and controls work. Objects explode upon being kicked. The checklist UI does not work as intended."
 
 #### Report 2
-TODO.
+"playtest report: The game runs well, with the player movement being dynamic and the explosions and kicking mechanics working as intended. There is a unique platform design that the player can navigate through. No bugs were found however the points counter system UI and final scores are missing features for milestone 2."
 
 ## Open-Source Assets
 - [Interior sprites](https://rcpstd.itch.io/interior-tileset-asset-pack-16x16)
